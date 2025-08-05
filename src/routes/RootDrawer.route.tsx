@@ -4,6 +4,8 @@ import Auth from './Auth.route';
 import Home from '../screens/Home';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Icon from '@react-native-vector-icons/material-icons';
+import TimeTableStack from './TimeTable.route';
+import Class from '../screens/Class';
 
 const Tab = createBottomTabNavigator();
 type TabIconsProps = {
@@ -14,7 +16,8 @@ type TabIconsProps = {
 const TabIcons = [
   ({}: TabIconsProps) => <Icon name="house" size={30} />,
   ({}: TabIconsProps) => <Icon name="person" size={30} />,
-  ({}: TabIconsProps) => <Icon name="lock-open" size={30} />,
+  ({}: TabIconsProps) => <Icon name="people-outline" size={30} />,
+  ({}: TabIconsProps) => <Icon name="timer" size={30} />,
 ];
 
 const RootDrawer = () => {
@@ -30,10 +33,20 @@ const RootDrawer = () => {
         name="CAMERA"
         component={VisionCamera}
       />
-      <Tab.Screen
+      {/* <Tab.Screen
         options={{tabBarIcon: TabIcons[2]}}
         name="AUTH"
         component={Auth}
+      /> */}
+      {/* <Tab.Screen
+        options={{tabBarIcon: TabIcons[2],headerTitle:'Manage Class'}}
+        name="AUTH"
+        component={Class}
+      /> */}
+      <Tab.Screen
+        options={{tabBarIcon: TabIcons[3],title:'Time Table'}}
+        name="TIMETABLESTACK"
+        component={TimeTableStack}
       />
     </Tab.Navigator>
   );

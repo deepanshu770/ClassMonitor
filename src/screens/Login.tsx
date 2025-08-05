@@ -3,7 +3,7 @@ import React from 'react';
 import {StyleSheet} from 'react-native-unistyles';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import FormInput from '../components/FormInput';
-import {useNavigation} from '@react-navigation/native';
+import {StackActions, useNavigation} from '@react-navigation/native';
 import {storage, StorageKeys} from '../utils/storage';
 
 const Login = () => {
@@ -28,7 +28,7 @@ const Login = () => {
         Dont Have Account ?{' '}
         <Text
           onPress={() => {
-            navigation.navigate('REGISTER');
+            navigation.dispatch(StackActions.replace('REGISTER'));
           }}
           style={styles.colorBlue}>
           Sign in

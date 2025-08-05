@@ -1,37 +1,66 @@
-import {View, Text, Button, Pressable} from 'react-native';
+import {View, Text, Button, Platform} from 'react-native';
 import React, {useRef} from 'react';
-import {
-  Camera,
-  useCameraDevice,
-  useCameraPermission,
-} from 'react-native-vision-camera';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useIsFocused} from '@react-navigation/native';
 import {useAppState} from '../hooks/useAppState';
 import {StyleSheet} from 'react-native-unistyles';
-import {loadTensorflowModel} from 'react-native-fast-tflite';
-// import {loadTensorflowModel} from 'react-native-fast-tflite';
+import {
+  BoxedInspireFace,
+  CameraRotation,
+  DetectMode,
+  InspireFace,
+} from 'react-native-nitro-inspire-face';
+import {
+  Camera,
+  Templates,
+  useCameraDevice,
+  useCameraFormat,
+  useCameraPermission,
+  useFrameProcessor,
+} from 'react-native-vision-camera';
+import {useResizePlugin} from 'vision-camera-resize-plugin';
+import {Skia} from '@shopify/react-native-skia';
 
+InspireFace.launch('Pikachu');
+const pixelFormat = Platform.OS === 'ios' ? 'rgb' : 'yuv';
 const VisionCamera = () => {
-  const {hasPermission, requestPermission} = useCameraPermission();
+  const {resize} = useResizePlugin();
+  const device = useCameraDevice('back');
 
-  const device = useCameraDevice('front');
+  const {hasPermission, requestPermission} = useCameraPermission();
   const isFocused = useIsFocused();
   const appState = useAppState();
   const isActive = isFocused && appState === 'active';
   const cameraRef = useRef<Camera>(null);
-  const loadModel = async() => {
-    const model = await loadTensorflowModel(
-      require('../../assets/model.tflite'),
-    );
-  
-  };
+
+  const frameProcessor = useFrameProcessor(frame => {
+    'worklet';
+
+    const size = 320;
+    const frameWidth = frame.height; // 720
+    const scaleX = frameWidth / size; // Scale based on processed width
+    const cropOffset = (frame.width - frame.height) / 2; // Adjust for cropping
+
+    // Resize frame for processing
+    const resized = resize(frame, {
+      scale: {
+        width: size,
+        height: size,
+      },
+      rotation: '90deg',
+      pixelFormat: 'bgr',
+      dataType: 'uint8',
+      mirror: true,
+    });
+
+    // frame.render();
+  }, []);
+
   if (!hasPermission) {
     return (
       <View>
         <Text>No Permission</Text>
         <Button title="Get Permission" onPress={requestPermission} />
-        <Button title="Load Model" onPress={loadModel} />
       </View>
     );
   }
@@ -40,17 +69,16 @@ const VisionCamera = () => {
   }
   return (
     <SafeAreaView style={styles.main}>
-      <View style={styles.cameraContainer}>
-        <Camera
-          ref={cameraRef}
-          style={StyleSheet.absoluteFill}
-          photo
-          device={device}
-          isActive={isActive}
-          resizeMode="cover"
-        />
-      </View>
-      <Pressable style={styles.shutter} />
+      <Camera
+        ref={cameraRef}
+        style={StyleSheet.absoluteFill}
+        device={device!}
+        isActive={isActive}
+        frameProcessor={frameProcessor}
+        pixelFormat={pixelFormat}
+        outputOrientation="device"
+        photoQualityBalance="speed"
+      />
     </SafeAreaView>
   );
 };
@@ -61,9 +89,9 @@ const sutterSize = 60;
 const styles = StyleSheet.create({
   main: {
     flex: 1,
-    padding: 10,
-    alignItems: 'center',
-    backgroundColor: 'black',
+    // padding: 10,
+    // alignItems: 'center',
+    // backgroundColor: 'black',
   },
   cameraContainer: {
     flex: 1,

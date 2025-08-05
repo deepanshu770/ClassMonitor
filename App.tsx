@@ -13,7 +13,8 @@ import RootDrawer from './src/routes/RootDrawer.route';
 import {useMMKVBoolean} from 'react-native-mmkv';
 import {StorageKeys} from './src/utils/storage';
 import Auth from './src/routes/Auth.route';
-
+// import firebase from '@react-native-firebase/app';
+// firebase.
 function App(): React.JSX.Element {
   const [loggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGEDIN);
   return (

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "67203144859",
+    "project_id": "class-monitor-6a4db",
+    "storage_bucket": "class-monitor-6a4db.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:67203144859:android:7f1e3d5dce4ce953bafa3e",
+        "android_client_info": {
+          "package_name": "com.classmonitor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClXFSvmW8XruaS_cf4lGHM0iw4ax8F3Bk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
