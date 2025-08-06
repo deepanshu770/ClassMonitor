@@ -1,11 +1,10 @@
-import {View, SafeAreaView, Text} from 'react-native';
+import {View, SafeAreaView, Text, Button} from 'react-native';
 import React, {useEffect, useState} from 'react';
-import {StyleSheet} from 'react-native-unistyles';
+import {StyleSheet, UnistylesRuntime} from 'react-native-unistyles';
 
 import {getGreeting} from '../utils/home';
 import {storage, StorageKeys} from '../utils/storage';
 import {dayOfWeekMap, mockTimetableData} from '../data/timetable';
-import dayjs from 'dayjs';
 import ClassCard from '../components/ClassCard';
 import {ScrollView} from 'react-native-gesture-handler';
 
@@ -82,6 +81,14 @@ const Home = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <Button
+        title="Change Theme"
+        onPress={() => {
+          UnistylesRuntime.setTheme(
+            UnistylesRuntime.themeName === 'dark' ? 'light' : 'dark',
+          );
+        }}
+      />
       <Text style={styles.title}>
         {greeting} {'\n'}
         <Text style={styles.username}>{user?.name}</Text>
@@ -100,38 +107,26 @@ const Home = () => {
 
 export default Home;
 
-const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#f4f7f9'},
+const styles = StyleSheet.create(({colors}) => ({
+  container: {flex: 1, backgroundColor: colors.background},
   title: {
     padding: 15,
     fontSize: 25,
     fontWeight: '600',
+    color: colors.textColorStrong,
   },
-  username: {color: 'navy'},
+  username: {color: colors.primaryBlue},
   dayContainer: {marginBottom: 25},
   dayTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#333',
+    color: colors.textColorMain,
     marginBottom: 15,
     marginLeft: 5,
   },
-  card: {
-    backgroundColor: '#ffffff',
-    borderRadius: 12,
-    marginBottom: 15,
-    flexDirection: 'row',
-    overflow: 'hidden',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 1},
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-  },
-  colorBar: {width: 8},
   noClassesText: {
     fontSize: 16,
-    color: '#888',
+    color: colors.textColorSubtle,
     textAlign: 'center',
     paddingVertical: 20,
     fontStyle: 'italic',
@@ -139,12 +134,11 @@ const styles = StyleSheet.create({
   headerTitle: {
     padding: 20,
     paddingBottom: 15,
-    backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#e8e8e8',
+    borderBottomColor: colors.borderColor,
     fontSize: 22,
     fontWeight: 'bold',
-    color: '#1a1a1a',
+    color: colors.textColorMain,
   },
   scrollViewContent: {paddingHorizontal: 15, paddingVertical: 20},
-});
+}));

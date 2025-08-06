@@ -1,5 +1,5 @@
 import Icon from '@react-native-vector-icons/material-icons';
-import {View, Text, Pressable} from 'react-native';
+import {View, Text} from 'react-native';
 import {StyleSheet} from 'react-native-unistyles';
 
 const ClassCard = ({entry, onEditPress}: any) => (
@@ -20,24 +20,26 @@ const ClassCard = ({entry, onEditPress}: any) => (
       </View>
     </View>
     {onEditPress ? (
-      <Pressable
+      <Icon
         style={styles.editIcon}
-        onPress={() => onEditPress(entry.entry_id)}>
-        <Icon name="more-vert" size={20} color={'black'} />
-      </Pressable>
+        onPress={() => onEditPress(entry.entry_id)}
+        name="more-vert"
+        size={23}
+        color={'black'}
+      />
     ) : null}
   </View>
 );
 export default ClassCard;
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(theme => ({
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: theme.components.card.base.backgroundColor,
     borderRadius: 12,
     marginBottom: 15,
     flexDirection: 'row',
     overflow: 'hidden',
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: theme.components.card.base.shadowColor,
     shadowOffset: {width: 0, height: 1},
     shadowOpacity: 0.1,
     shadowRadius: 3,
@@ -51,13 +53,13 @@ const styles = StyleSheet.create({
   cardTime: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#555',
+    color: theme.colors.textColorSubtle,
     marginBottom: 8,
   },
   cardSubject: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#1a1a1a',
+    color: theme.colors.textColorMain,
     marginBottom: 6,
   },
   cardLocationBox: {
@@ -67,7 +69,7 @@ const styles = StyleSheet.create({
   },
   cardLocation: {
     fontSize: 15,
-    color: '#666',
+    color: theme.colors.textColorSubtle,
     marginHorizontal: 5,
   },
   cardFooter: {
@@ -78,14 +80,15 @@ const styles = StyleSheet.create({
   },
   cardInstructor: {
     fontSize: 14,
-    color: '#888',
+    color: theme.colors.textColorSubtle,
+
     fontStyle: 'italic',
   },
   cardEntryType: {
     fontSize: 13,
     fontWeight: '500',
-    color: '#444',
-    backgroundColor: '#f0f0f0',
+    color: theme.colors.textColorSubtle,
+    backgroundColor: theme.colors.background,
     paddingVertical: 4,
     paddingHorizontal: 8,
     borderRadius: 6,
@@ -95,5 +98,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 10,
     right: 10,
+    padding: 5,
+    color:theme.colors.textColorMain,
   },
-});
+}));

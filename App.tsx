@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import './src/styles/theme';
 import {NavigationContainer} from '@react-navigation/native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 // import Login from './src/screens/Login';
@@ -15,6 +16,7 @@ import {StorageKeys} from './src/utils/storage';
 import Auth from './src/routes/Auth.route';
 // import firebase from '@react-native-firebase/app';
 // firebase.
+
 function App(): React.JSX.Element {
   const [loggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGEDIN);
   return (

@@ -6,7 +6,7 @@ module.exports = {
       {
         // pass root folder of your application
         // all files under this folder will be processed by the Babel plugin.
-        root: 'src',
+        root: 'app',
       },
     ],
     'react-native-worklets-core/plugin',

@@ -69,7 +69,9 @@ const TimeTable = ({navigation}: any) => {
   };
   const openRescduleSheet = async () => {
     await sheet.current?.dismiss();
-    rescduleSheet.current?.present();
+    navigation.navigate('RESCHEDULE', {
+      entry_id: selectedEvent.current.entry_id,
+    });
   };
   const onEditPress = async () => {
     await sheet.current?.dismiss();
@@ -125,11 +127,14 @@ const TimeTable = ({navigation}: any) => {
           <Text style={styles.headerTitle}>My Timetable</Text>
           <Text style={styles.headerSubtitle}>{timetable.name}</Text>
         </View>
-        <Pressable
+
+        <Icon
           style={styles.calenderIcon}
-          onPress={() => navigation.navigate('CALENDER')}>
-          <Icon name="calendar-today" size={24} color={'navy'} />
-        </Pressable>
+          onPress={() => navigation.navigate('CALENDER')}
+          name="calendar-today"
+          size={24}
+          color={'navy'}
+        />
       </View>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         {scheduledDays.length > 0 ? (
@@ -176,31 +181,32 @@ const TimeTable = ({navigation}: any) => {
 
 // --- Styles ---
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(theme => ({
   container: {
     flex: 1,
-    backgroundColor: '#f4f7f9',
+    backgroundColor: theme.colors.background,
   },
   header: {
     padding: 20,
     paddingBottom: 15,
-    backgroundColor: '#ffffff',
+    backgroundColor: theme.colors.background,
     borderBottomWidth: 1,
-    borderBottomColor: '#e8e8e8',
+    borderBottomColor: theme.colors.borderColor,
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
   calenderIcon: {
     padding: 10,
+    color: theme.colors.primaryBlue,
   },
   headerTitle: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#1a1a1a',
+    color: theme.colors.textColorStrong,
   },
   headerSubtitle: {
     fontSize: 16,
-    color: '#666',
+    color: theme.colors.textColorSubtle,
     marginTop: 4,
   },
   scrollViewContent: {
@@ -213,7 +219,7 @@ const styles = StyleSheet.create({
   dayTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#333',
+    color: theme.colors.textColorSubtle,
     marginBottom: 15,
     marginLeft: 5,
   },
@@ -248,6 +254,6 @@ const styles = StyleSheet.create({
       fontWeight: '600',
     };
   },
-});
+}));
 
 export default TimeTable;
